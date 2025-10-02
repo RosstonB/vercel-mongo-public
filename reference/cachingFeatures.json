@@ -1,0 +1,92 @@
+[
+  {
+    "name": "force-cache",
+    "description": "Fetches are cached at build time or the first request and reused for all subsequent requests until manually revalidated or redeployed.",
+    "useCases": [
+      "Static data from APIs that rarely change",
+      "Marketing pages",
+      "Blog posts"
+    ]
+  },
+  {
+    "name": "no-store",
+    "description": "Always fetch fresh data on every request. Disables caching entirely.",
+    "useCases": [
+      "Real-time dashboards",
+      "Stock prices or sports scores",
+      "Highly dynamic user-specific data"
+    ]
+  },
+  {
+    "name": "next-revalidate",
+    "description": "Revalidates cached data after a fixed interval of time. Uses Incremental Static Regeneration (ISR).",
+    "useCases": [
+      "News articles",
+      "E-commerce product listings",
+      "Content that updates hourly/daily"
+    ]
+  },
+  {
+    "name": "revalidate-tag",
+    "description": "Allows cache invalidation by tagging specific fetches and revalidating them programmatically.",
+    "useCases": [
+      "CMS content updates",
+      "Admin-triggered content refresh",
+      "Selective cache busting without full redeploy"
+    ]
+  },
+  {
+    "name": "revalidate-path",
+    "description": "Revalidates a specific path in the Next.js cache, refreshing the associated page/data.",
+    "useCases": [
+      "Updating a single blog post",
+      "Refreshing a product detail page after edit",
+      "Manual invalidation triggered by webhook"
+    ]
+  },
+  {
+    "name": "dynamic-io",
+    "description": "Marks a route as fully dynamic, disabling all caching. Ensures data is always fresh.",
+    "useCases": [
+      "Authenticated user dashboards",
+      "Highly personalized feeds",
+      "Pages that cannot be statically optimized"
+    ]
+  },
+  {
+    "name": "request-memoization",
+    "description": "Ensures identical fetch requests within the same request cycle are only executed once and the result is reused.",
+    "useCases": [
+      "Multiple components calling the same API",
+      "Expensive database queries",
+      "Reducing redundant network requests"
+    ]
+  },
+  {
+    "name": "cachetag-revalidatetag",
+    "description": "A combination pattern where you assign cache tags to resources and then revalidate those tags programmatically.",
+    "useCases": [
+      "Complex CMS-driven websites",
+      "Multi-tenant apps with selective cache clearing",
+      "Advanced invalidation workflows"
+    ]
+  },
+  {
+    "name": "client-router-cache",
+    "description": "Client-side cache used by the Next.js App Router to store and reuse rendered segments when navigating between routes.",
+    "useCases": [
+      "Optimizing client-side transitions",
+      "Improving perceived performance",
+      "Reducing redundant network trips between navigations"
+    ]
+  },
+  {
+    "name": "use-cache",
+    "description": "A React hook that provides a cache abstraction for storing and reusing async data in components.",
+    "useCases": [
+      "Caching expensive async calls in client components",
+      "Local stateful caching of computed results",
+      "Improving client-side responsiveness"
+    ]
+  }
+]

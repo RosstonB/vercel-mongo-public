@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Request Memoization",
+    "goodUseCases": "Component trees needing same data in one render (e.g., product count + list)",
+    "pros": "Instant deduplication, avoids repeated fetch calls",
+    "cons": "Cache lasts only for request lifecycle, must use fetch"
+  },
+  {
+    "name": "Data Cache",
+    "goodUseCases": "Frequently accessed, rarely updated data (blog index, categories, global FAQ)",
+    "pros": "Improves read speed, survives redeploy, supports ISR",
+    "cons": "May serve stale data, requires cache invalidation logic"
+  },
+  {
+    "name": "Full Route Cache",
+    "goodUseCases": "Static marketing pages, blog posts, documentation, product landing",
+    "pros": "Fast delivery, lowest server load, great for SEO",
+    "cons": "Poor for dynamic/personalized content, must revalidate"
+  },
+  {
+    "name": "Router Cache",
+    "goodUseCases": "Client nav between static and low-volatility routes; app shells, dashboard tabs",
+    "pros": "Instant user navigation, SPA-like experience",
+    "cons": "Can show stale pages if source changes until hard reload"
+  },
+  {
+    "name": "\"use cache\" Directive",
+    "goodUseCases": "File/component-level static UI (sidebar, hero images, footer links)",
+    "pros": "Simplifies caching, easy at individual scope",
+    "cons": "Harder cache busting, risky for dynamic segments"
+  },
+  {
+    "name": "Dynamic Data (no-store)",
+    "goodUseCases": "Real-time dashboards, live notifications, transactional and personalized info",
+    "pros": "Always fresh, never stale",
+    "cons": "Fewer performance gains, higher backend/server load"
+  },
+  {
+    "name": "API/Function TTL Cache",
+    "goodUseCases": "Time-sensitive stats, news tickers, scheduled updates",
+    "pros": "Scales well across users, controls cache limits",
+    "cons": "Complex invalidation, balanced against traffic"
+  },
+  {
+    "name": "CDN/Edge Caching",
+    "goodUseCases": "Images, static assets, public pages, headless eCommerce",
+    "pros": "Massive speed at scale, leverages global edge",
+    "cons": "Managing cache headers is error-prone, some data may stale"
+  }
+]
